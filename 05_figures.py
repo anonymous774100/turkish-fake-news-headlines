@@ -94,12 +94,11 @@ def plot(sec, labels, fn, thresholds=True):
     fig.tight_layout(); fig.savefig(O + fn, dpi=300); plt.close(fig)
 
 l1 = pd.read_csv(S + "logodds_unigrams.csv")
-l1 = l1[l1.most_frequent_form != "maduro"]   # as in the paper, this proper name is not shown in Figure 5 (see Table A2)
-s1 = pd.concat([l1.head(15), l1.tail(14)]).sort_values("z")
+s1 = pd.concat([l1.head(15), l1.tail(15)]).sort_values("z", kind="mergesort")
 lab1 = [f"{PROPER.get(w, w)} ({GL1.get(w, w)})" if PROPER.get(w, w) != GL1.get(w, w) else PROPER.get(w, w) for w in s1["most_frequent_form"]]
 plot(s1, lab1, "figure5_logodds_unigrams.png", thresholds=False)
 l2 = pd.read_csv(S + "logodds_bigrams.csv"); l2["expression"] = l2["expression"].str.lower()
-s2 = pd.concat([l2.head(15), l2.tail(15)]).sort_values("z")
+s2 = pd.concat([l2.head(15), l2.tail(15)]).sort_values("z", kind="mergesort")
 lab2 = [f"{CAP2.get(w, w)} ({GL2.get(w, w)})" if CAP2.get(w, w) != GL2.get(w, w) else CAP2.get(w, w) for w in s2.expression]
 plot(s2, lab2, "figure6_logodds_bigrams.png")
 
